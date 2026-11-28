@@ -1,0 +1,11 @@
+services:
+  sekolah-futsal-web:
+    container_name: sekolah-futsal-web
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3005:3000"
+    environment:
+      - NODE_ENV=production

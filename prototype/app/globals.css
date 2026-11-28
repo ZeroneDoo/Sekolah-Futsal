@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #ffffff;
+  --bg-ice: #f2f8f9; /* Latar biru-tosca sangat pucat dari sekolahfutsal.com */
+  --navy-brand: #104c78; /* Biru navy utama */
+  --teal-brand: #1c8e98; /* Teal/tosca kedua */
+  --pink-women: #fce7f3; /* Aksen lembut tim putri */
+  --text-main: #1e293b;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+/* Base interactive cursor & keyboard focus (R-32, R-39) */
+a[href],
+button:not(:disabled),
+select,
+[role="button"],
+[role="tab"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--navy-brand);
+  outline-offset: 2px;
+}
+
+/* Kartu ala Sekolahfutsal: bersih, border halus navy/teal, sudut 14px */
+.sf-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  border: 1px solid rgba(16, 76, 120, 0.16);
+  box-shadow: 0 2px 10px rgba(16, 76, 120, 0.04);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sf-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal-brand);
+  box-shadow: 0 8px 20px rgba(16, 76, 120, 0.1);
+}
+
+/* Vertical Marquee Turun ke Bawah (Hero Kanan) */
+@keyframes vertical-down {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-vertical-down-fast {
+  animation: vertical-down 20s linear infinite;
+  will-change: transform;
+}
+
+.animate-vertical-down {
+  animation: vertical-down 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-vertical-down-slow {
+  animation: vertical-down 34s linear infinite;
+  will-change: transform;
+}
+
+.hero-marquee-container:hover .animate-vertical-down-fast,
+.hero-marquee-container:hover .animate-vertical-down,
+.hero-marquee-container:hover .animate-vertical-down-slow {
+  animation-play-state: paused;
+}
+
+/* Horizontal Marquee Strip Partner */
+@keyframes marqueeHorizontal {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-horizontal-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeHorizontal 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vertical-down,
+  .animate-vertical-down-slow,
+  .animate-horizontal-marquee {
+    animation: none !important;
+  }
+}
