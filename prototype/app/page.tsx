@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import SectionHeading from '../components/SectionHeading';
 import {
   TOP_CLUBS,
-  HERO_COLLAGE_COLS,
   NEW_PLAYERS,
   EventItem,
   FEATURED_EVENTS,
@@ -28,7 +27,6 @@ import SectionAccentShape from '../components/SectionAccentShape';
 import PlayerCarousel from '../components/PlayerCarousel';
 import { useDevelopmentModal } from '../components/DevelopmentModalProvider';
 import EventLogoBadge from '../components/EventLogoBadge';
-import SafeImage from '../components/SafeImage';
 import HeroGalleryStatic from '../components/HeroGalleryStatic';
 import Link from 'next/link';
 
@@ -177,16 +175,13 @@ export default function LandingPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      openDevModal()
-                    }}
+                  <Link
+                    href="/daftar"
                     className="min-h-10.5 px-5 py-2 rounded-lg bg-[#104C78] text-white hover:bg-[#0B3859] font-bold text-xs inline-flex items-center gap-2 transition"
                   >
                     <UserPlus className="w-4 h-4 text-white" aria-hidden="true" />
                     <span>Daftar Sekarang</span>
-                  </button>
+                  </Link>
 
                   <Link
                     href="https://wa.me/62811117540"
